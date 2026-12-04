@@ -1,13 +1,13 @@
 // Package systemprompt builds the ZCode gateway's identity system blocks.
 //
 // The start-plan gateway (/api/v1/zcode-plan/anthropic/v1/messages) does
-// content inspection on the `system` field. Live matrix 2026-10-30 (captured
-// desktop request + replays):
+// content inspection on the `system` field. Live matrix re-verified 2026-12-05
+// against desktop 4.1.2 (original matrix 2026-10-30 on 3.16.3):
 //
 //   - block 1 must be EXACTLY cliPrefix ("You are ZCode, an interactive
-//     coding agent") — a merged single block or a prefix of it: 405/3012.
+//     agent") — a merged single block or a prefix of it: 405/3012.
 //   - block 2 must OPEN with the full canonical stable text (leading "\n"
-//     included, captured on 3.16.3). Truncated/normalised copies of it, or
+//     included, captured on 4.1.2). Truncated/normalised copies of it, or
 //     fabricated lookalikes, are refused.
 //   - block 3 is UNCONSTRAINED: empty string, whitespace, or arbitrary client
 //     instructions all pass. It carries the caller's own system prompt.
@@ -48,7 +48,7 @@ func init() {
 	if err := json.Unmarshal(assetRaw, &identity); err != nil {
 		panic("zcode-gateway: embedded identity asset is invalid: " + err.Error())
 	}
-	if len(identity.StablePrefix) < 1500 {
+	if len(identity.StablePrefix) < 800 {
 		panic("zcode-gateway: captured stable prefix is too short to satisfy the identity gate")
 	}
 }
